@@ -1,0 +1,6 @@
+opencv-python-headless
+scikit-learn
+numpy
+openpyxl
+Flask
+Flask-Cors
