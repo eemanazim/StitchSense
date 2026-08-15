@@ -4,7 +4,7 @@ app.py
 Tiny Flask API that exposes color_chart.py to the React frontend.
 
 Endpoints:
-  POST /generate-chart
+  POST /process
       form-data:
         image       -> the uploaded photo (file)
         num_colors  -> int, default 6
@@ -52,7 +52,7 @@ def image_to_base64(img_rgb):
     return base64.b64encode(buffer).decode("utf-8")
 
 
-@app.route("/generate-chart", methods=["POST"])
+@app.route("/process", methods=["POST"])
 def generate_chart_endpoint():
     if "image" not in request.files:
         return jsonify({"error": "No image uploaded. Use form field name 'image'."}), 400

@@ -1,16 +1,41 @@
-# React + Vite
+# StitchSense
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+StitchSense is a full-stack tool built to convert photos of finished crochet panels into color-coded grid charts.
 
-Currently, two official plugins are available:
+As someone who crochets—especially fillet sweaters and tapestry colorwork—a lot of time goes into manually translating finished designs or rough photos into grid patterns. Instead of opening Google Sheets or graph paper and manually filling in every single cell one by one to document or reproduce a design, this app automates that workflow.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## How It Works
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The app takes an image of a panel, cleans up yarn texture noise, detects the main yarn colors, and maps the photo onto a customizable grid.
 
-## Expanding the Oxlint configuration
+1. **Preprocessing & Noise Reduction:** Resizes the image and applies a slight Gaussian blur so the algorithm doesn't mistake individual thread highlights or fuzzy yarn texture for distinct colors.
+2. **Color Extraction (K-Means):** Runs K-means clustering across the image pixels to extract the top dominant yarn colors in the panel.
+3. **Grid Mapping:** Divides the image into an $N \times N$ grid, calculates the average color of each grid cell, and assigns it to the closest color from the extracted palette.
+4. **Export:** Renders the chart side-by-side in the web UI and generates a color-filled Excel sheet (matching the layout of manual Google Sheets/Excel charts).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+---
+
+## Tech Stack
+
+- **Frontend:** React (Vite), JavaScript, HTML/CSS
+- **Backend:** Python, Flask, Flask-CORS
+- **Computer Vision & Processing:** OpenCV (`cv2`), NumPy, Scikit-learn (K-Means)
+- **Data Export:** OpenPyXL / Pandas
+
+---
+
+## Project Structure
+
+```text
+StitchSense/
+├── backend/
+│   ├── app.py           # Flask API endpoints (/process, /download-excel)
+│   ├── color_chart.py   # Core CV & K-means processing pipeline
+│   └── requirements.txt
+└── frontend/
+    └── src/
+        ├── App.jsx      # React UI, image upload, sliders, chart preview
+        └── App.css
+```

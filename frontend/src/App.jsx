@@ -27,8 +27,8 @@ function App() {
     setLoading(true);
     const formData = new FormData();
     formData.append("image", file);
-    formData.append("colors", colors);
-    formData.append("grid", gridSize);
+    formData.append("num_colors", colors);
+    formData.append("grid_size", gridSize);
 
     try {
       const response = await fetch("http://127.0.0.1:5000/process", {
@@ -41,8 +41,10 @@ function App() {
       }
 
       const data = await response.json();
-      setChartImage(`data:image/png;base64,${data.chart_image}`);
-      setExcelUrl(`http://127.0.0.1:5000/download/${data.excel_file}`);
+
+      // Matched keys to Flask app.py response
+      setChartImage(`data:image/png;base64,${data.chart_base64}`);
+      setExcelUrl(`http://127.0.0.1:5000${data.excel_url}`);
     } catch (error) {
       console.error("Error generating chart:", error);
       alert(
